@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Mehdi Ouslim — English Instructor &amp; Linguistics Coaching</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F4',
+            sage: '#EDF3EE',
+            forest: {
+              DEFAULT: '#1B4332',
+              dark: '#143326',
+              light: '#2D6A4F'
+            },
+            amberwarm: {
+              DEFAULT: '#C87D32',
+              light: '#F8EFE4'
+            },
+            ink: '#1E2421',
+            muted: '#59635E'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #1E2421;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(27, 67, 50, 0.08);
+      box-shadow: 0 2px 16px -8px rgba(27, 67, 50, 0.05);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -16px rgba(27, 67, 50, 0.14);
+      border-color: rgba(27, 67, 50, 0.18);
+    }
+    .tab-active {
+      background-color: #1B4332;
+      color: #FFFFFF;
+      border-color: #1B4332;
+    }
+    .slot-active {
+      background-color: #1B4332;
+      color: #FFFFFF;
+      border-color: #1B4332;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.18);
+    }
+    .date-active {
+      background-color: #1B4332;
+      color: #FFFFFF;
+      border-color: #1B4332;
+    }
+    .date-active span {
+      color: rgba(255,255,255,0.85);
+    }
+    .touch-target {
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clean animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-animate { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-delay-1 { animation-delay: 0.08s; }
+    .hero-delay-2 { animation-delay: 0.16s; }
+    .hero-delay-3 { animation-delay: 0.24s; }
+    .hero-delay-4 { animation-delay: 0.32s; }
+    .float-slow { animation: gentleFloat 5s ease-in-out infinite; }
+    .modal-panel { animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .toast-animate { animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .booking-step { animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .step-pill.active {
+      background-color: #1B4332;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(27,67,50,0.2);
+    }
+    .step-pill.active span:first-child {
+      background-color: rgba(255,255,255,0.22);
+      color: #FFFFFF;
+    }
+    .step-pill.done { color: #1B4332; }
+    .step-pill:not(.active):not(.done) { color: #59635E; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-d1 { transition-delay: 0.07s; }
+    .reveal-d2 { transition-delay: 0.14s; }
+
+    .nav-link {
+      position: relative;
+      padding: 0.25rem 0;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background-color: #1B4332;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { transform: scaleX(1); }
+    .nav-link.active { color: #1B4332; }
+
+    #scrollProgress { transition: width 0.08s linear; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-animate, .float-slow, .modal-panel, .toast-animate, .booking-step { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage selection:text-forest overflow-x-hidden pb-20 lg:pb-0">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-ivory/92 backdrop-blur-md border-b border-forest/10">
+    <div id="scrollProgress" class="h-0.5 bg-gradient-to-r from-forest via-forest-light to-amberwarm w-0"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-forest text-white flex items-center justify-center font-editorial font-bold text-sm shadow-sm group-hover:bg-forest-dark transition-colors">
+          EO
+        </div>
+        <div class="leading-tight">
+          <span class="block font-semibold text-ink text-sm sm:text-base tracking-tight">El Mehdi Ouslim</span>
+          <span class="block text-[11px] text-muted font-medium">English &amp; Linguistics</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-muted">
+        <a href="#home" data-nav="home" class="nav-link hover:text-forest transition-colors">Home</a>
+        <a href="#courses" data-nav="courses" class="nav-link hover:text-forest transition-colors">Courses</a>
+        <a href="#exams" data-nav="exams" class="nav-link hover:text-forest transition-colors">Exam Preparation</a>
+        <a href="#linguistics" data-nav="linguistics" class="nav-link hover:text-forest transition-colors">Linguistics</a>
+        <a href="#about" data-nav="about" class="nav-link hover:text-forest transition-colors">About</a>
+        <a href="#contact" data-nav="contact" class="nav-link hover:text-forest transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <button type="button" id="openMyBookingsBtn" class="touch-target inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-forest bg-sage hover:bg-forest/10 transition-colors">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>My Bookings</span>
+          <span id="bookingCountBadge" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-forest text-white">0</span>
+        </button>
+        <a href="#booking" class="touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-forest text-white hover:bg-forest-dark transition-colors shadow-sm">
+          <span>Book a Consultation</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Open menu" class="lg:hidden touch-target p-2 rounded-xl text-ink hover:bg-sage transition-colors">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-forest/10 bg-ivory px-4 py-3 space-y-1.5">
+      <a href="#home" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-sage">Home</a>
+      <a href="#courses" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-sage">Courses</a>
+      <a href="#exams" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-sage">Exam Preparation</a>
+      <a href="#linguistics" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-sage">Linguistics</a>
+      <a href="#about" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-sage">About</a>
+      <a href="#contact" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-sage">Contact</a>
+      <div class="pt-2 flex flex-col gap-2">
+        <button type="button" id="openMyBookingsMobileBtn" class="touch-target w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium text-forest bg-sage">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>My Bookings</span>
+          <span id="bookingCountBadgeMobile" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-forest text-white">0</span>
+        </button>
+        <a href="#booking" class="mobile-nav-link touch-target w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium bg-forest text-white">
+          <span>Book a Consultation</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Hero Section -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <h1 class="hero-animate hero-delay-1 font-editorial text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.12] tracking-tight text-ink">
+              Learn English. <span class="text-forest italic font-medium">Prepare</span> for your next step.
+            </h1>
+
+            <p class="hero-animate hero-delay-2 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              Develop the English skills you need for everyday communication, university studies, international exams, and professional life. Choose a course that matches your level, learning goals, and field of study.
+            </p>
+
+            <p class="hero-animate hero-delay-2 text-sm text-ink/80 leading-relaxed max-w-xl">
+              Explore courses in <strong>General English</strong>, <strong>IELTS</strong>, <strong>TOEFL</strong>, the <strong>Duolingo English Test</strong>, <strong>Medical English</strong>, <strong>Business English</strong>, <strong>Legal English</strong>, and <strong>university-level linguistics</strong>.
+            </p>
+
+            <div class="hero-animate hero-delay-3 flex flex-wrap items-center gap-3 pt-1">
+              <a href="#courses" class="touch-target inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forest text-white font-semibold text-sm sm:text-base hover:bg-forest-dark transition-all shadow-md shadow-forest/15">
+                <span>Explore Courses</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#booking" class="touch-target inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-forest/15 text-forest font-semibold text-sm sm:text-base hover:bg-sage transition-colors">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+                <span>Book a Consultation</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="hero-animate hero-delay-2 rounded-3xl overflow-hidden border border-forest/10 shadow-[0_20px_50px_-24px_rgba(27,67,50,0.18)] bg-white">
+              <img src="images/hero.jpg" alt="Minimalist sunlit study desk for online English classes" class="w-full h-auto max-w-full object-cover aspect-[16/10]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section: General English + English for Specific Purposes + Academic English -->
+    <section id="courses" class="py-16 sm:py-20 bg-white border-y border-forest/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- General English Feature Card -->
+        <div class="reveal grid lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 flex flex-col justify-center space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm">Courses</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink tracking-tight">General English</h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Build confidence in speaking, listening, reading, and writing through practical lessons adapted to your level. Develop accurate grammar, expand your vocabulary, and practice English in realistic situations.
+            </p>
+            <div class="pt-2">
+              <button type="button" data-select-course="general" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors">
+                <span>Book General English</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-7 soft-card rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-sage/70 via-white to-ivory grid sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-forest text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="layers" class="w-4 h-4"></i></div>
+              <div>
+                <h3 class="font-semibold text-ink text-sm">All Levels (A1–C2)</h3>
+                <p class="text-xs text-muted mt-0.5">Beginner to advanced tracks tailored to your starting point.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-forest text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="message-square" class="w-4 h-4"></i></div>
+              <div>
+                <h3 class="font-semibold text-ink text-sm">Everyday Communication</h3>
+                <p class="text-xs text-muted mt-0.5">Conversation, pronunciation, grammar, and practical vocabulary.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-forest text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="headphones" class="w-4 h-4"></i></div>
+              <div>
+                <h3 class="font-semibold text-ink text-sm">All Four Skills</h3>
+                <p class="text-xs text-muted mt-0.5">Speaking practice, listening activities, reading, and writing.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-forest text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
+              <div>
+                <h3 class="font-semibold text-ink text-sm">Individual Feedback</h3>
+                <p class="text-xs text-muted mt-0.5">Personalized corrections and exercises suited to your goals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- English for Specific Purposes & Academic English -->
+        <div>
+          <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div class="max-w-2xl">
+              <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm mb-1.5">English for Specific Purposes</p>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ink tracking-tight">Professional &amp; Academic English</h3>
+            </div>
+            <a href="#booking" class="touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sage text-forest text-xs font-semibold hover:bg-forest hover:text-white transition-colors self-start sm:self-auto">
+              <span>Explore Professional Courses</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <!-- Editorial Photo Trio -->
+          <div class="reveal grid md:grid-cols-3 gap-5 mb-10">
+            <figure class="group overflow-hidden rounded-3xl border border-forest/10 bg-white">
+              <div class="overflow-hidden aspect-[4/3]">
+                <img src="images/law.jpg" alt="Law student studying legal texts in a quiet sunlit library" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <figcaption class="px-5 py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-ink">English for Law</p>
+                  <p class="text-[11px] text-muted">Legal reading, contracts &amp; argumentation</p>
+                </div>
+                <button type="button" data-select-course="law" class="text-xs font-semibold text-forest hover:underline shrink-0">Book</button>
+              </figcaption>
+            </figure>
+
+            <figure class="group overflow-hidden rounded-3xl border border-forest/10 bg-white">
+              <div class="overflow-hidden aspect-[4/3]">
+                <img src="images/medicine.jpg" alt="Medical English study desk with stethoscope and notebook" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <figcaption class="px-5 py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-ink">English for Medicine</p>
+                  <p class="text-[11px] text-muted">Clinical communication &amp; case reviews</p>
+                </div>
+                <button type="button" data-select-course="medicine" class="text-xs font-semibold text-forest hover:underline shrink-0">Book</button>
+              </figcaption>
+            </figure>
+
+            <figure class="group overflow-hidden rounded-3xl border border-forest/10 bg-white">
+              <div class="overflow-hidden aspect-[4/3]">
+                <img src="images/exams.jpg" alt="University student preparing online for an international English exam" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <figcaption class="px-5 py-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-ink">IELTS, TOEFL &amp; DET</p>
+                  <p class="text-[11px] text-muted">Targeted strategies &amp; timed practice</p>
+                </div>
+                <button type="button" data-select-course="ielts" class="text-xs font-semibold text-forest hover:underline shrink-0">Book</button>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div id="espCoursesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- International Exam Preparation -->
+    <section id="exams" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm mb-2">International Exam Preparation</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink tracking-tight">Prepare for your target test score</h2>
+            <p class="mt-2.5 text-sm sm:text-base text-muted">Focused lessons, timed practice, exam strategies, and detailed feedback on your performance.</p>
+          </div>
+          <button type="button" data-select-course="ielts" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors self-start md:self-auto">
+            <span>Choose Your Exam</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="examCardsGrid" class="grid md:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- How exam preparation works -->
+        <div class="reveal soft-card rounded-3xl p-6 sm:p-8 bg-white">
+          <h3 class="font-editorial text-xl font-bold text-ink mb-5">How exam preparation works</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-ivory border border-forest/10">
+              <span class="inline-flex w-7 h-7 rounded-lg bg-forest text-white text-xs font-bold items-center justify-center mb-2.5">1</span>
+              <p class="text-sm font-semibold text-ink">Assess your target</p>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Identify your current level and target score.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-ivory border border-forest/10">
+              <span class="inline-flex w-7 h-7 rounded-lg bg-forest text-white text-xs font-bold items-center justify-center mb-2.5">2</span>
+              <p class="text-sm font-semibold text-ink">Tailored study plan</p>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Follow a study plan based on your strengths and weaknesses.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-ivory border border-forest/10">
+              <span class="inline-flex w-7 h-7 rounded-lg bg-forest text-white text-xs font-bold items-center justify-center mb-2.5">3</span>
+              <p class="text-sm font-semibold text-ink">Timed practice</p>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Practice with original exam-style questions and timed activities.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-ivory border border-forest/10">
+              <span class="inline-flex w-7 h-7 rounded-lg bg-forest text-white text-xs font-bold items-center justify-center mb-2.5">4</span>
+              <p class="text-sm font-semibold text-ink">Targeted review</p>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Review your answers and work on recurring errors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Linguistics Courses for University Students -->
+    <section id="linguistics" class="py-16 sm:py-20 bg-white border-y border-forest/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="reveal lg:col-span-5 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm">University Support</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink tracking-tight">Linguistics courses for university students</h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Study linguistics with clear explanations, examples, guided analysis, and exercises. Courses can support undergraduate and graduate students who want to strengthen their coursework or prepare for exams.
+            </p>
+            <div class="pt-2">
+              <button type="button" data-select-course="linguistics" class="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors">
+                <span>Book Linguistics Coaching</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="linguisticsGrid" class="reveal reveal-d1 lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Your Instructor -->
+    <section id="about" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal soft-card rounded-3xl p-7 sm:p-10 bg-gradient-to-br from-forest to-forest-dark text-white grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm-light/90">About Your Instructor</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">El Mehdi Ouslim</h2>
+            <p class="text-sm sm:text-base text-white/90 leading-relaxed max-w-2xl">
+              I am <strong>El Mehdi Ouslim</strong>, an English instructor and doctoral researcher in linguistics at <strong>Cadi Ayyad University</strong>. I have been teaching English since <strong>2016</strong> and have experience teaching general, academic, and professional English, including at <strong>UM6P</strong>. My courses combine language instruction with practical tasks and feedback suited to each learner.
+            </p>
+          </div>
+          <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+              <p class="font-editorial text-2xl font-bold">2016</p>
+              <p class="text-xs text-white/80 mt-0.5">Teaching since</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+              <p class="font-editorial text-2xl font-bold">PhD</p>
+              <p class="text-xs text-white/80 mt-0.5">Doctoral researcher</p>
+            </div>
+            <div class="col-span-2 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+              <p class="text-xs font-semibold text-white">Cadi Ayyad University &amp; UM6P</p>
+              <p class="text-[11px] text-white/75 mt-0.5">General, academic &amp; professional English experience</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auto-Advancing 4-Step Booking Section -->
+    <section id="booking" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm mb-2">Easy Booking</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink tracking-tight">Book a consultation or class</h2>
+          <p class="mt-2.5 text-muted text-sm sm:text-base">Every step advances automatically after you tap — works smoothly on both phone and desktop.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <form id="bookingForm" class="reveal lg:col-span-8 soft-card rounded-3xl p-5 sm:p-8 space-y-6">
+            <!-- Step Pills -->
+            <div class="grid grid-cols-4 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-ivory border border-forest/10" role="tablist" aria-label="Booking steps">
+              <button type="button" data-goto-step="1" class="step-pill touch-target py-2 px-1 sm:px-3 rounded-xl text-[11px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1">
+                <span class="w-4 h-4 rounded-full bg-forest/15 text-forest text-[10px] flex items-center justify-center shrink-0">1</span>
+                <span class="truncate">Course</span>
+              </button>
+              <button type="button" data-goto-step="2" class="step-pill touch-target py-2 px-1 sm:px-3 rounded-xl text-[11px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1">
+                <span class="w-4 h-4 rounded-full bg-forest/15 text-forest text-[10px] flex items-center justify-center shrink-0">2</span>
+                <span class="truncate">Date</span>
+              </button>
+              <button type="button" data-goto-step="3" class="step-pill touch-target py-2 px-1 sm:px-3 rounded-xl text-[11px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1">
+                <span class="w-4 h-4 rounded-full bg-forest/15 text-forest text-[10px] flex items-center justify-center shrink-0">3</span>
+                <span class="truncate">Time</span>
+              </button>
+              <button type="button" data-goto-step="4" class="step-pill touch-target py-2 px-1 sm:px-3 rounded-xl text-[11px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1">
+                <span class="w-4 h-4 rounded-full bg-forest/15 text-forest text-[10px] flex items-center justify-center shrink-0">4</span>
+                <span class="truncate">Details</span>
+              </button>
+            </div>
+
+            <!-- Mobile Compact Live Summary -->
+            <div class="lg:hidden p-3.5 rounded-2xl bg-sage/80 border border-forest/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p id="mobileFormCourse" class="text-xs font-bold text-forest truncate">—</p>
+                <p id="mobileFormWhen" class="text-[11px] text-ink/80 truncate">—</p>
+              </div>
+              <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wide px-2 py-1 rounded-full bg-white text-forest">GMT+1</span>
+            </div>
+
+            <!-- Step 1: Course -->
+            <div id="bookingStep1" class="booking-step space-y-4">
+              <div>
+                <h3 class="font-editorial text-xl sm:text-2xl font-bold text-ink">Choose your course</h3>
+                <p class="text-xs sm:text-sm text-muted mt-1">Tap a course below to skip straight to picking your date.</p>
+              </div>
+              <div id="bookingCourseOptions" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+              <div class="flex justify-end pt-2">
+                <button type="button" data-goto-step="2" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors">
+                  <span>Next: Pick Date</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Date -->
+            <div id="bookingStep2" class="booking-step hidden space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-editorial text-xl sm:text-2xl font-bold text-ink">Pick a date</h3>
+                  <p class="text-xs sm:text-sm text-muted mt-1">Tap any available day to skip straight to the time slots.</p>
+                </div>
+                <span class="text-[11px] font-medium text-muted bg-sage px-2.5 py-1 rounded-full">Next 14 days</span>
+              </div>
+              <div id="bookingDateStrip" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2.5"></div>
+              <div class="flex items-center justify-between gap-3 pt-2">
+                <button type="button" data-goto-step="1" class="touch-target inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-forest/15 text-ink text-sm font-medium hover:bg-ivory transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Back</span>
+                </button>
+                <button type="button" data-goto-step="3" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors">
+                  <span>Next: Pick Time</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Time -->
+            <div id="bookingStep3" class="booking-step hidden space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-editorial text-xl sm:text-2xl font-bold text-ink">Choose a time slot</h3>
+                  <p class="text-xs sm:text-sm text-muted mt-1">Showing times for <span id="selectedDateLabel" class="font-semibold text-forest"></span>. Tap a time to continue.</p>
+                </div>
+                <span class="text-[11px] font-medium text-muted bg-sage px-2.5 py-1 rounded-full">Morocco (GMT+1)</span>
+              </div>
+              <div id="bookingTimeSlots" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+              <div class="flex items-center justify-between gap-3 pt-2">
+                <button type="button" data-goto-step="2" class="touch-target inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-forest/15 text-ink text-sm font-medium hover:bg-ivory transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Change Date</span>
+                </button>
+                <button type="button" data-goto-step="4" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors">
+                  <span>Next: Your Details</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Details -->
+            <div id="bookingStep4" class="booking-step hidden space-y-4">
+              <div>
+                <h3 class="font-editorial text-xl sm:text-2xl font-bold text-ink">Your details</h3>
+                <p class="text-xs sm:text-sm text-muted mt-1">Share your level and goals so El Mehdi Ouslim can tailor your session.</p>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="studentName" class="block text-xs font-medium text-ink mb-1.5">Full Name *</label>
+                  <input id="studentName" type="text" required placeholder="e.g. Amine El Idrissi" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest" />
+                </div>
+                <div>
+                  <label for="studentEmail" class="block text-xs font-medium text-ink mb-1.5">Email Address *</label>
+                  <input id="studentEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest" />
+                </div>
+                <div>
+                  <label for="studentPhone" class="block text-xs font-medium text-ink mb-1.5">Phone / WhatsApp *</label>
+                  <input id="studentPhone" type="tel" required placeholder="+212 6XX-XXXXXX" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest" />
+                </div>
+                <div>
+                  <label for="studentLevel" class="block text-xs font-medium text-ink mb-1.5">Current English Level</label>
+                  <select id="studentLevel" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest">
+                    <option value="Beginner (A1–A2)">Beginner (A1–A2)</option>
+                    <option value="Intermediate (B1)" selected>Intermediate (B1)</option>
+                    <option value="Upper-Intermediate (B2)">Upper-Intermediate (B2)</option>
+                    <option value="Advanced (C1–C2)">Advanced (C1–C2)</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="studentTarget" class="block text-xs font-medium text-ink mb-1.5">Target exam score (if applicable)</label>
+                  <input id="studentTarget" type="text" placeholder="e.g. IELTS 7.5, TOEFL iBT 95, Duolingo 120" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest" />
+                </div>
+              </div>
+              <div>
+                <label for="studentGoal" class="block text-xs font-medium text-ink mb-1.5">Learning goals or topics (optional)</label>
+                <textarea id="studentGoal" rows="2" placeholder="e.g. Clinical communication, syntax exam prep, or speaking confidence" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest resize-none"></textarea>
+              </div>
+              <div class="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+                <button type="button" data-goto-step="3" class="touch-target inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-forest/15 text-ink text-sm font-medium hover:bg-ivory transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Change Time</span>
+                </button>
+                <button type="submit" class="touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-forest-dark transition-colors shadow-md shadow-forest/15 active:scale-[0.98]">
+                  <i data-lucide="check-circle" class="w-4 h-4"></i>
+                  <span>Confirm &amp; Prepare Booking</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Live Summary Card -->
+          <aside class="reveal reveal-d1 lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+            <div class="soft-card rounded-3xl p-6 space-y-5">
+              <div class="flex items-center gap-3 pb-4 border-b border-forest/10">
+                <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center font-editorial font-bold text-sm">EO</div>
+                <div>
+                  <h3 class="font-semibold text-ink text-sm">Your Lesson Summary</h3>
+                  <p class="text-xs text-muted">With El Mehdi Ouslim · Online</p>
+                </div>
+              </div>
+              <dl class="space-y-3 text-sm">
+                <div class="flex justify-between gap-3">
+                  <dt class="text-muted">Course</dt>
+                  <dd id="summaryCourse" class="font-semibold text-ink text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-muted">Duration</dt>
+                  <dd id="summaryDuration" class="font-medium text-ink">—</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-muted">Date</dt>
+                  <dd id="summaryDate" class="font-medium text-ink text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-muted">Time (GMT+1)</dt>
+                  <dd id="summaryTime" class="font-semibold text-forest">—</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-muted">Level</dt>
+                  <dd id="summaryLevel" class="font-medium text-ink text-right">Intermediate (B1)</dd>
+                </div>
+              </dl>
+              <div class="p-3.5 rounded-2xl bg-sage text-xs text-forest leading-relaxed flex items-start gap-2.5">
+                <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                <span>Send your confirmed request via WhatsApp or Email in one click after completing step 4.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Enrollment Section -->
+    <section id="contact" class="py-16 sm:py-20 bg-white border-t border-forest/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="reveal lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm mb-2">Contact &amp; Enrollment</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink tracking-tight">Let's find the right course for you</h2>
+              <p class="mt-3 text-muted text-sm sm:text-base leading-relaxed">
+                Tell me about your current English level, the course you are interested in, and what you would like to achieve. We can discuss which course is suitable for you.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="soft-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-sage text-forest flex items-center justify-center shrink-0">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-medium text-muted uppercase tracking-wide">Phone &amp; WhatsApp</p>
+                    <a href="tel:+212614355025" class="block font-semibold text-ink text-sm sm:text-base hover:text-forest truncate">+212 614-355025</a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-copy="+212 614-355025" class="copy-trigger p-2 rounded-lg text-muted hover:text-forest hover:bg-sage transition-colors" aria-label="Copy phone number">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                  <a href="https://wa.me/212614355025" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-forest-dark transition-colors">Chat</a>
+                </div>
+              </div>
+
+              <div class="soft-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-amberwarm-light text-amberwarm flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-medium text-muted uppercase tracking-wide">Gmail / Email</p>
+                    <a href="mailto:Osalimmehdi@gmail.com" class="block font-semibold text-ink text-sm sm:text-base hover:text-forest truncate">Osalimmehdi@gmail.com</a>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-copy="Osalimmehdi@gmail.com" class="copy-trigger p-2 rounded-lg text-muted hover:text-forest hover:bg-sage transition-colors" aria-label="Copy email address">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                  <a href="mailto:Osalimmehdi@gmail.com?subject=Course%20Information%20Request" class="px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-forest-dark transition-colors">Email</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-d1 lg:col-span-7 soft-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-editorial text-2xl font-bold text-ink mb-1">Request Course Information</h3>
+            <p class="text-xs text-muted mb-5">Complete the fields below and send directly via WhatsApp or Email.</p>
+
+            <form id="contactForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contactName" class="block text-xs font-medium text-ink mb-1.5">Full Name *</label>
+                  <input id="contactName" type="text" required placeholder="Your full name" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest" />
+                </div>
+                <div>
+                  <label for="contactEmail" class="block text-xs font-medium text-ink mb-1.5">Email Address *</label>
+                  <input id="contactEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest" />
+                </div>
+                <div>
+                  <label for="contactCourse" class="block text-xs font-medium text-ink mb-1.5">Course of Interest</label>
+                  <select id="contactCourse" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest">
+                    <option value="General English">General English</option>
+                    <option value="IELTS Preparation">IELTS Preparation</option>
+                    <option value="TOEFL iBT Preparation">TOEFL iBT Preparation</option>
+                    <option value="Duolingo English Test">Duolingo English Test</option>
+                    <option value="English for Medicine">English for Medicine</option>
+                    <option value="English for Business">English for Business</option>
+                    <option value="English for Law">English for Law</option>
+                    <option value="Academic English">Academic English</option>
+                    <option value="University Linguistics">University Linguistics</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="contactLevel" class="block text-xs font-medium text-ink mb-1.5">Current English Level</label>
+                  <select id="contactLevel" class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest">
+                    <option value="Beginner (A1–A2)">Beginner (A1–A2)</option>
+                    <option value="Intermediate (B1)" selected>Intermediate (B1)</option>
+                    <option value="Upper-Intermediate (B2)">Upper-Intermediate (B2)</option>
+                    <option value="Advanced (C1–C2)">Advanced (C1–C2)</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="contactMessage" class="block text-xs font-medium text-ink mb-1.5">Learning goals, target exam score &amp; availability *</label>
+                <textarea id="contactMessage" rows="3" required placeholder="Tell me your target score (if applicable), preferred days/times, and what you want to achieve..." class="w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-forest/15 bg-ivory/50 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest resize-none"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit" data-channel="whatsapp" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Request via WhatsApp</span>
+                </button>
+                <button type="submit" data-channel="email" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sage text-forest text-sm font-semibold hover:bg-forest/15 transition-colors">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span>Request via Email</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest text-white py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-editorial font-bold text-sm">EO</div>
+        <div>
+          <p class="font-semibold text-sm">El Mehdi Ouslim</p>
+          <p class="text-xs text-white/75">English &amp; Linguistics · +212 614-355025 · Osalimmehdi@gmail.com</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs text-white/80">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#courses" class="hover:text-white transition-colors">Courses</a>
+        <a href="#exams" class="hover:text-white transition-colors">Exam Preparation</a>
+        <a href="#linguistics" class="hover:text-white transition-colors">Linguistics</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- My Bookings Modal -->
+  <div id="myBookingsModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel bg-ivory rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border border-forest/10 overflow-hidden">
+      <div class="px-6 py-4 bg-white border-b border-forest/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold text-ink">My Saved Bookings</h3>
+          <p class="text-xs text-muted">Manage your requested classes or message El Mehdi directly</p>
+        </div>
+        <button type="button" id="closeMyBookingsBtn" aria-label="Close bookings modal" class="p-2 rounded-xl text-muted hover:bg-sage hover:text-forest transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="myBookingsList" class="p-6 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Instant Booking Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl border border-forest/10 overflow-hidden">
+      <div class="px-6 py-5 bg-forest text-white flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-editorial text-xl font-bold leading-tight">Booking Saved!</h3>
+            <p id="confirmModalRef" class="text-xs text-white/80 mt-0.5"></p>
+          </div>
+        </div>
+        <button type="button" id="closeConfirmModalBtn" aria-label="Close confirmation" class="p-1.5 rounded-xl text-white/80 hover:bg-white/15 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="confirmModalDetails" class="p-4 rounded-2xl bg-ivory border border-forest/10 text-xs sm:text-sm space-y-1.5 text-ink"></div>
+        <p class="text-xs text-muted leading-relaxed">Send your request to El Mehdi Ouslim now via WhatsApp or Email to confirm your time slot.</p>
+        <div class="space-y-2.5">
+          <a id="modalWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="touch-target w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-forest-dark transition-colors shadow-sm">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Send via WhatsApp</span>
+          </a>
+          <a id="modalEmailBtn" href="#" class="touch-target w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-sage text-forest font-semibold text-sm hover:bg-forest/15 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>Send via Gmail / Email</span>
+          </a>
+          <button type="button" id="modalCopyBtn" class="touch-target w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-forest/15 text-ink/80 hover:bg-ivory text-xs font-semibold transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Booking Details</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-ivory/95 backdrop-blur-md border-t border-forest/10 px-4 py-2.5 flex items-center gap-2.5 shadow-[0_-6px_24px_rgba(27,67,50,0.08)]">
+    <a href="https://wa.me/212614355025?text=Hello%20El%20Mehdi%2C%20I%20would%20like%20to%20inquire%20about%20your%20English%20and%20Linguistics%20courses." target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage text-forest text-xs font-semibold shrink-0">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>WhatsApp</span>
+    </a>
+    <a href="#booking" class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold shadow-sm active:scale-[0.98] transition-transform">
+      <i data-lucide="calendar" class="w-4 h-4"></i>
+      <span>Book a Class</span>
+    </a>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden toast-animate fixed bottom-20 lg:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 px-4 py-3 rounded-xl bg-ink text-white text-sm font-medium shadow-xl flex items-center gap-2.5 sm:max-w-sm">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const TEACHER = {
+      name: 'El Mehdi Ouslim',
+      phoneDisplay: '+212 614-355025',
+      whatsappNumber: '212614355025',
+      email: 'Osalimmehdi@gmail.com'
+    };
+
+    const ALL_COURSES = [
+      { id: 'general', title: 'General English', short: 'General English', duration: '60 min', icon: 'message-square' },
+      { id: 'ielts', title: 'IELTS Preparation', short: 'IELTS Prep', duration: '75 min', icon: 'award' },
+      { id: 'toefl', title: 'TOEFL iBT Preparation', short: 'TOEFL iBT', duration: '75 min', icon: 'file-text' },
+      { id: 'duolingo', title: 'Duolingo English Test', short: 'Duolingo Test', duration: '60 min', icon: 'zap' },
+      { id: 'medicine', title: 'English for Medicine', short: 'Medical English', duration: '60 min', icon: 'stethoscope' },
+      { id: 'business', title: 'English for Business', short: 'Business English', duration: '60 min', icon: 'briefcase' },
+      { id: 'law', title: 'English for Law', short: 'Legal English', duration: '60 min', icon: 'scale' },
+      { id: 'academic', title: 'Academic English', short: 'Academic English', duration: '60 min', icon: 'book-open' },
+      { id: 'linguistics', title: 'University Linguistics', short: 'Linguistics', duration: '60 min', icon: 'git-branch' }
+    ];
+
+    const ESP_COURSES = [
+      {
+        id: 'medicine',
+        icon: 'stethoscope',
+        title: 'English for Medicine',
+        audience: 'Medical students & healthcare professionals',
+        summary: 'Communicate effectively in clinical and academic settings.',
+        study: 'Medical terminology, patient interviews, case presentations, medical readings, clinical communication, and professional writing.'
+      },
+      {
+        id: 'business',
+        icon: 'briefcase',
+        title: 'English for Business',
+        audience: 'Business students, entrepreneurs & professionals',
+        summary: 'For learners using English at work or aiming to work internationally.',
+        study: 'Business vocabulary, meetings, negotiations, presentations, emails, reports, interviews, and workplace communication.'
+      },
+      {
+        id: 'law',
+        icon: 'scale',
+        title: 'English for Law',
+        audience: 'Law students & legal professionals',
+        summary: 'Understand and communicate legal concepts clearly in English.',
+        study: 'Legal terminology, reading legal texts, contracts, case summaries, legal argumentation, professional correspondence, and discussion.'
+      },
+      {
+        id: 'academic',
+        icon: 'book-open',
+        title: 'Academic English',
+        audience: 'University students & researchers',
+        summary: 'Read academic texts, write clearly, and present research in English.',
+        study: 'Academic vocabulary, paragraph structure, essay writing, research paper reading, paraphrasing, referencing, oral presentations, and seminar discussion.'
+      }
+    ];
+
+    const EXAM_COURSES = [
+      {
+        id: 'ielts',
+        badge: 'Academic & General Training',
+        title: 'IELTS Preparation',
+        summary: 'Work on the four language skills and learn how to approach different question types.',
+        study: 'Reading strategies, listening practice, Writing Tasks 1 and 2, Speaking Parts 1–3, timed mock tests, and feedback based on assessment criteria.'
+      },
+      {
+        id: 'toefl',
+        badge: 'TOEFL iBT',
+        title: 'TOEFL Preparation',
+        summary: 'Develop the academic English skills needed for university study.',
+        study: 'Reading and listening comprehension, speaking and writing practice, test strategies, time management, and practice tests.'
+      },
+      {
+        id: 'duolingo',
+        badge: 'DET Format',
+        title: 'Duolingo English Test',
+        summary: 'Practice the language skills and question formats used in the Duolingo English Test.',
+        study: 'Reading, listening, speaking, writing, interactive tasks, timed practice, and feedback on language accuracy and fluency.'
+      }
+    ];
+
+    const LINGUISTICS_TOPICS = [
+      { title: 'Introduction to Linguistics', desc: 'Language structure and core concepts.' },
+      { title: 'Syntax', desc: 'Phrase structure, sentence analysis, syntactic trees, and generative grammar.' },
+      { title: 'Morphology', desc: 'Word formation, inflection, derivation, and morphemes.' },
+      { title: 'Phonetics & Phonology', desc: 'Speech sounds, transcription, and sound systems.' },
+      { title: 'Semantics & Pragmatics', desc: 'Meaning, context, and language use.' },
+      { title: 'Sociolinguistics', desc: 'Language variation, identity, and society.' },
+      { title: 'Research Methods', desc: 'Research questions, literature reviews, data analysis, and academic writing.', wide: true }
+    ];
+
+    const TIME_SLOTS = ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00', '18:30', '20:00'];
+
+    function safeLoad(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } }
+    function safeSave(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+    function getUpcomingDates() {
+      const days = [];
+      const base = new Date();
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        days.push({
+          iso: d.toISOString().slice(0, 10),
+          weekday: d.toLocaleDateString('en-US', { weekday: 'short' }),
+          dayNum: d.getDate(),
+          month: d.toLocaleDateString('en-US', { month: 'short' }),
+          fullLabel: d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+        });
+      }
+      return days;
+    }
+
+    const DATES = getUpcomingDates();
+
+    let state = {
+      selectedCourseId: 'general',
+      selectedDateIso: DATES[1].iso,
+      selectedTime: TIME_SLOTS[3],
+      bookingStep: 1,
+      bookings: safeLoad('elmehdi_bookings_v2', [])
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function copyText(text, label) {
+      const done = () => showToast(`${label} copied!`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else { fallbackCopy(text, done); }
+    }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); cb(); } catch { showToast('Could not copy automatically.'); }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function getCourseById(id) { return ALL_COURSES.find(c => c.id === id) || ALL_COURSES[0]; }
+    function getDateByIso(iso) { return DATES.find(d => d.iso === iso) || DATES[0]; }
+
+    function jumpToBooking(courseId) {
+      state.selectedCourseId = courseId;
+      state.bookingStep = 2; // Auto-skip straight to Date picker
+      renderBookingControls();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCatalogSections() {
+      // ESP & Academic
+      const espGrid = document.getElementById('espCoursesGrid');
+      espGrid.innerHTML = ESP_COURSES.map(c => `
+        <article class="reveal card-hover soft-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-sage text-forest flex items-center justify-center">
+              <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-semibold text-ink text-base">${c.title}</h4>
+            <p class="text-[11px] font-medium text-amberwarm">${c.audience}</p>
+            <p class="text-xs text-ink/85 leading-relaxed">${c.summary}</p>
+            <p class="text-[11px] text-muted leading-relaxed pt-1 border-t border-forest/10"><strong class="text-ink/80">What you will study:</strong> ${c.study}</p>
+          </div>
+          <button type="button" data-select-course="${c.id}" class="touch-target w-full py-2.5 px-3 rounded-xl bg-sage text-forest text-xs font-semibold hover:bg-forest hover:text-white transition-colors inline-flex items-center justify-center gap-1.5">
+            <span>Book Course</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </article>
+      `).join('');
+
+      // Exams
+      const examGrid = document.getElementById('examCardsGrid');
+      examGrid.innerHTML = EXAM_COURSES.map(e => `
+        <article class="reveal card-hover soft-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <span class="inline-block text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full bg-amberwarm-light text-amberwarm">${e.badge}</span>
+            <h3 class="font-editorial text-2xl font-bold text-ink">${e.title}</h3>
+            <p class="text-sm text-ink/85 leading-relaxed">${e.summary}</p>
+            <p class="text-xs text-muted leading-relaxed pt-2 border-t border-forest/10"><strong class="text-ink/85">What you will study:</strong> ${e.study}</p>
+          </div>
+          <button type="button" data-select-course="${e.id}" class="touch-target w-full py-2.5 px-4 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark transition-colors inline-flex items-center justify-center gap-1.5">
+            <span>Book ${e.title}</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </article>
+      `).join('');
+
+      // Linguistics
+      const lingGrid = document.getElementById('linguisticsGrid');
+      lingGrid.innerHTML = LINGUISTICS_TOPICS.map(t => `
+        <div class="p-4 rounded-2xl bg-ivory border border-forest/10 hover:border-forest/25 transition-colors ${t.wide ? 'sm:col-span-2' : ''}">
+          <h3 class="text-sm font-semibold text-forest flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+            <span>${t.title}</span>
+          </h3>
+          <p class="text-xs text-muted mt-1 leading-relaxed pl-6">${t.desc}</p>
+        </div>
+      `).join('');
+
+      // Bind all course jump buttons (including General English & Exam CTA)
+      document.querySelectorAll('[data-select-course]').forEach(btn => {
+        btn.addEventListener('click', () => jumpToBooking(btn.dataset.selectCourse));
+      });
+    }
+
+    function setBookingStep(step) {
+      state.bookingStep = Math.min(4, Math.max(1, Number(step) || 1));
+      renderBookingControls();
+      const formTop = document.getElementById('bookingForm');
+      if (formTop && window.innerWidth < 1024) formTop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderBookingControls() {
+      document.querySelectorAll('.step-pill').forEach(pill => {
+        const s = Number(pill.dataset.gotoStep);
+        pill.classList.toggle('active', s === state.bookingStep);
+        pill.classList.toggle('done', s < state.bookingStep);
+        pill.setAttribute('aria-selected', s === state.bookingStep ? 'true' : 'false');
+      });
+      for (let s = 1; s <= 4; s++) {
+        const panel = document.getElementById(`bookingStep${s}`);
+        if (panel) panel.classList.toggle('hidden', s !== state.bookingStep);
+      }
+
+      const courseOpts = document.getElementById('bookingCourseOptions');
+      courseOpts.innerHTML = ALL_COURSES.map(c => {
+        const active = c.id === state.selectedCourseId;
+        return `
+          <button type="button" data-book-course="${c.id}" class="touch-target text-left p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex items-center gap-3 ${active ? 'border-forest bg-sage/80 ring-1 ring-forest' : 'border-forest/10 bg-ivory/40 hover:border-forest/30'}">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${active ? 'bg-forest text-white' : 'bg-white text-forest border border-forest/10'}">
+              <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink truncate">${c.short}</p>
+              <p class="text-[10px] text-muted">${c.duration}</p>
+            </div>
+          </button>`;
+      }).join('');
+      courseOpts.querySelectorAll('[data-book-course]').forEach(btn => {
+        btn.addEventListener('click', () => { state.selectedCourseId = btn.dataset.bookCourse; state.bookingStep = 2; renderBookingControls(); });
+      });
+
+      const dateStrip = document.getElementById('bookingDateStrip');
+      dateStrip.innerHTML = DATES.map(d => {
+        const active = d.iso === state.selectedDateIso;
+        return `
+          <button type="button" data-book-date="${d.iso}" class="touch-target py-3 px-2 rounded-2xl border text-center transition-all active:scale-95 ${active ? 'date-active' : 'bg-ivory/50 border-forest/10 text-ink hover:border-forest/30 hover:bg-sage/50'}">
+            <span class="block text-[10px] font-medium uppercase tracking-wide ${active ? '' : 'text-muted'}">${d.weekday}</span>
+            <span class="block text-base sm:text-lg font-bold leading-tight mt-0.5">${d.dayNum}</span>
+            <span class="block text-[10px] ${active ? '' : 'text-muted'}">${d.month}</span>
+          </button>`;
+      }).join('');
+      dateStrip.querySelectorAll('[data-book-date]').forEach(btn => {
+        btn.addEventListener('click', () => { state.selectedDateIso = btn.dataset.bookDate; state.bookingStep = 3; renderBookingControls(); });
+      });
+
+      const selectedDateObj = getDateByIso(state.selectedDateIso);
+      document.getElementById('selectedDateLabel').textContent = selectedDateObj.fullLabel;
+      const slotsContainer = document.getElementById('bookingTimeSlots');
+      slotsContainer.innerHTML = TIME_SLOTS.map(t => {
+        const active = t === state.selectedTime;
+        return `<button type="button" data-book-time="${t}" class="touch-target py-3.5 px-2 rounded-xl border text-sm font-semibold transition-all active:scale-95 ${active ? 'slot-active' : 'bg-ivory/50 border-forest/10 text-ink hover:border-forest/30 hover:text-forest hover:bg-sage/50'}">${t}</button>`;
+      }).join('');
+      slotsContainer.querySelectorAll('[data-book-time]').forEach(btn => {
+        btn.addEventListener('click', () => { state.selectedTime = btn.dataset.bookTime; state.bookingStep = 4; renderBookingControls(); });
+      });
+
+      const course = getCourseById(state.selectedCourseId);
+      const level = document.getElementById('studentLevel').value;
+      document.getElementById('summaryCourse').textContent = course.title;
+      document.getElementById('summaryDuration').textContent = course.duration;
+      document.getElementById('summaryDate').textContent = selectedDateObj.fullLabel;
+      document.getElementById('summaryTime').textContent = state.selectedTime;
+      document.getElementById('summaryLevel').textContent = level;
+      const mc = document.getElementById('mobileFormCourse');
+      const mw = document.getElementById('mobileFormWhen');
+      if (mc) mc.textContent = `${course.title} (${course.duration})`;
+      if (mw) mw.textContent = `${selectedDateObj.weekday}, ${selectedDateObj.month} ${selectedDateObj.dayNum} · ${state.selectedTime}`;
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('[data-goto-step]').forEach(btn => {
+      btn.addEventListener('click', () => setBookingStep(btn.dataset.gotoStep));
+    });
+
+    function formatBookingMessage(b) {
+      return [
+        `Hello El Mehdi Ouslim, I'd like to book an online class!`,
+        ``,
+        `Ref: ${b.ref}`,
+        `Course: ${b.courseTitle} (${b.duration})`,
+        `Date: ${b.dateLabel}`,
+        `Time: ${b.time} (Morocco / GMT+1)`,
+        `Level: ${b.level}`,
+        b.target ? `Target Score: ${b.target}` : '',
+        `Student: ${b.name}`,
+        `Email: ${b.email}`,
+        `Phone: ${b.phone}`,
+        b.goal ? `Goals: ${b.goal}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function updateBookingBadges() {
+      const count = state.bookings.length;
+      ['bookingCountBadge', 'bookingCountBadgeMobile'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = String(count);
+        el.classList.toggle('hidden', count === 0);
+      });
+    }
+
+    function renderMyBookings() {
+      const list = document.getElementById('myBookingsList');
+      if (!state.bookings.length) {
+        list.innerHTML = `<div class="text-center py-10 space-y-2"><div class="w-12 h-12 rounded-2xl bg-sage text-forest mx-auto flex items-center justify-center"><i data-lucide="calendar-x" class="w-6 h-6"></i></div><p class="text-sm font-semibold text-ink">No saved bookings yet</p><p class="text-xs text-muted">Use the 4-step booking tool to reserve your first class.</p></div>`;
+        lucide.createIcons();
+        return;
+      }
+      list.innerHTML = state.bookings.map(b => {
+        const msg = formatBookingMessage(b);
+        const waUrl = `https://wa.me/${TEACHER.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        const mailUrl = `mailto:${TEACHER.email}?subject=${encodeURIComponent(`Class Booking (${b.ref}) — ${b.name}`)}&body=${encodeURIComponent(msg)}`;
+        return `
+          <div class="soft-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold text-forest">${escapeHtml(b.ref)} · ${escapeHtml(b.courseTitle)}</p>
+                <p class="text-sm font-semibold text-ink mt-0.5">${escapeHtml(b.dateLabel)} at ${escapeHtml(b.time)}</p>
+                <p class="text-xs text-muted mt-0.5">${escapeHtml(b.name)} · ${escapeHtml(b.level)}</p>
+              </div>
+              <button type="button" data-remove-booking="${b.ref}" aria-label="Remove booking" class="p-1.5 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-forest/10">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-forest-dark"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>WhatsApp</span></a>
+              <a href="${mailUrl}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sage text-forest text-xs font-medium hover:bg-forest/15"><i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Email</span></a>
+            </div>
+          </div>`;
+      }).join('');
+      list.querySelectorAll('[data-remove-booking]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bookings = state.bookings.filter(x => x.ref !== btn.dataset.removeBooking);
+          safeSave('elmehdi_bookings_v2', state.bookings);
+          updateBookingBadges();
+          renderMyBookings();
+          showToast('Booking removed.');
+        });
+      });
+      lucide.createIcons();
+    }
+
+    let latestBookingMessage = '';
+    document.getElementById('studentLevel').addEventListener('change', renderBookingControls);
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const email = document.getElementById('studentEmail').value.trim();
+      const phone = document.getElementById('studentPhone').value.trim();
+      const level = document.getElementById('studentLevel').value;
+      const target = document.getElementById('studentTarget').value.trim();
+      const goal = document.getElementById('studentGoal').value.trim();
+      if (!name || !email || !phone) {
+        showToast('Please enter your name, email, and phone number.');
+        return;
+      }
+      const course = getCourseById(state.selectedCourseId);
+      const dateObj = getDateByIso(state.selectedDateIso);
+      const ref = 'EO-' + Math.floor(1000 + Math.random() * 9000);
+      const booking = { ref, courseTitle: course.title, duration: course.duration, dateLabel: dateObj.fullLabel, time: state.selectedTime, level, target, name, email, phone, goal };
+      state.bookings.unshift(booking);
+      safeSave('elmehdi_bookings_v2', state.bookings);
+      updateBookingBadges();
+
+      latestBookingMessage = formatBookingMessage(booking);
+      document.getElementById('confirmModalRef').textContent = `Reference: ${ref}`;
+      document.getElementById('confirmModalDetails').innerHTML = `
+        <div class="flex justify-between gap-2"><span class="text-muted">Course</span><strong class="text-right">${escapeHtml(course.title)} (${escapeHtml(course.duration)})</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">Date</span><strong class="text-right">${escapeHtml(dateObj.fullLabel)}</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">Time</span><strong class="text-forest">${escapeHtml(state.selectedTime)} (GMT+1)</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">Student</span><strong class="text-right">${escapeHtml(name)}</strong></div>
+      `;
+      document.getElementById('modalWhatsAppBtn').href = `https://wa.me/${TEACHER.whatsappNumber}?text=${encodeURIComponent(latestBookingMessage)}`;
+      document.getElementById('modalEmailBtn').href = `mailto:${TEACHER.email}?subject=${encodeURIComponent(`Class Booking (${ref}) — ${name}`)}&body=${encodeURIComponent(latestBookingMessage)}`;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      showToast('Booking saved! Send it via WhatsApp or Email.');
+      lucide.createIcons();
+    });
+
+    document.getElementById('modalCopyBtn').addEventListener('click', () => {
+      if (latestBookingMessage) copyText(latestBookingMessage, 'Booking details');
+    });
+    const confirmModal = document.getElementById('confirmModal');
+    document.getElementById('closeConfirmModalBtn').addEventListener('click', () => confirmModal.classList.add('hidden'));
+    confirmModal.addEventListener('click', e => { if (e.target === confirmModal) confirmModal.classList.add('hidden'); });
+
+    document.querySelectorAll('.copy-trigger').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy, btn.dataset.copy.includes('@') ? 'Email address' : 'Phone number'));
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const channel = e.submitter && e.submitter.dataset.channel ? e.submitter.dataset.channel : 'whatsapp';
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const course = document.getElementById('contactCourse').value;
+      const level = document.getElementById('contactLevel').value;
+      const message = document.getElementById('contactMessage').value.trim();
+      if (!name || !email || !message) { showToast('Please complete all required fields.'); return; }
+      const fullMsg = `Hello El Mehdi Ouslim,\n\nName: ${name}\nEmail: ${email}\nCourse of Interest: ${course}\nCurrent Level: ${level}\n\n${message}`;
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/${TEACHER.whatsappNumber}?text=${encodeURIComponent(fullMsg)}`, '_blank', 'noopener,noreferrer');
+        showToast('Opening WhatsApp...');
+      } else {
+        window.location.href = `mailto:${TEACHER.email}?subject=${encodeURIComponent(`Course Inquiry: ${course} — ${name}`)}&body=${encodeURIComponent(fullMsg)}`;
+        showToast('Opening email app...');
+      }
+    });
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const myBookingsModal = document.getElementById('myBookingsModal');
+    const openBookingsModal = () => { mobileMenu.classList.add('hidden'); renderMyBookings(); myBookingsModal.classList.remove('hidden'); };
+    document.getElementById('openMyBookingsBtn').addEventListener('click', openBookingsModal);
+    document.getElementById('openMyBookingsMobileBtn').addEventListener('click', openBookingsModal);
+    document.getElementById('closeMyBookingsBtn').addEventListener('click', () => myBookingsModal.classList.add('hidden'));
+    myBookingsModal.addEventListener('click', e => { if (e.target === myBookingsModal) myBookingsModal.classList.add('hidden'); });
+
+    let revealObserver = null;
+    function observeReveals() {
+      const items = document.querySelectorAll('.reveal:not(.visible)');
+      if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('visible')); return; }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+      }
+      items.forEach(el => revealObserver.observe(el));
+    }
+
+    const progressEl = document.getElementById('scrollProgress');
+    const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+    const trackedSections = navLinks.map(a => document.getElementById(a.dataset.nav)).filter(Boolean);
+    function updateScrollUI() {
+      const st = window.scrollY || document.documentElement.scrollTop;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (dh > 0 ? Math.min(100, Math.max(0, (st / dh) * 100)) : 0).toFixed(1) + '%';
+      let currentId = 'home';
+      for (const sec of trackedSections) {
+        if (sec.getBoundingClientRect().top <= 140) currentId = sec.id;
+      }
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === currentId));
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+
+    renderCatalogSections();
+    renderBookingControls();
+    updateBookingBadges();
+    observeReveals();
+    updateScrollUI();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
